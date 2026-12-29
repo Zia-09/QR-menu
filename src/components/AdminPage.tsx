@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowDown,
@@ -7,6 +7,7 @@ import {
   Ban,
   Check,
   CheckCircle2,
+  CloudUpload,
   Copy,
   CopyPlus,
   Download,
@@ -14,6 +15,7 @@ import {
   Flame,
   FolderPlus,
   Info,
+  LogOut,
   Pencil,
   Plus,
   QrCode,
@@ -26,6 +28,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
+import { isSupabaseConfigured, saveRemoteMenuState, supabase } from '../lib/supabase';
 import type {
   Language,
   MenuAddOn,
@@ -94,6 +97,72 @@ export function AdminPage({
   const [notice, setNotice] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
   const [copiedKey, setCopiedKey] = useState<'menu' | 'config' | null>(null);
   const [hasUnsavedEdits, setHasUnsavedEdits] = useState(false);
+
+  const [adminEmail, setAdminEmail] = useState('');
+  const [adminPassword, setAdminPassword] = useState('');
+  const [authEmail, setAuthEmail] = useState<string | null>(null);
+  const [authBusy, setAuthBusy] = useState(false);
+  const [savingLive, setSavingLive] = useState(false);
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => {
+      setAuthEmail(data.session?.user?.email ?? null);
+    });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setAuthEmail(session?.user?.email ?? null);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleSupabaseSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!supabase) return;
+    setAuthBusy(true);
+    const { error } = await supabase.auth.signInWithPassword({
+      email: adminEmail.trim(),
+      password: adminPassword,
+    });
+    setAuthBusy(false);
+    if (error) {
+      showNotice('error', `Sign in failed: ${error.message}`);
+      return;
+    }
+    setAdminPassword('');
+    showNotice('success', 'Signed in to Supabase — you can now click "Save Live".');
+  };
+
+  const handleSupabaseSignOut = async () => {
+    if (!supabase) return;
+    await supabase.auth.signOut();
+    showNotice('success', 'Signed out.');
+  };
+
+  const handleSaveLiveToSupabase = async () => {
+    if (!isValid) {
+      setTab('export');
+      showNotice('error', 'Fix validation errors before saving live.');
+      return;
+    }
+    if (!authEmail) {
+      showNotice('error', 'Please sign in below first to save live to Supabase.');
+      return;
+    }
+    setSavingLive(true);
+    const cleanConfig = buildConfigExport(draftConfig);
+    const cleanMenu = buildMenuExport(draftMenu);
+    const { error } = await saveRemoteMenuState(cleanConfig, cleanMenu);
+    setSavingLive(false);
+    if (error) {
+      showNotice('error', `Save failed: ${error}`);
+      return;
+    }
+    onSavePreview(cleanConfig, cleanMenu);
+    setHasUnsavedEdits(false);
+    showNotice('success', 'Saved LIVE to Supabase! All customers will see the updates immediately.');
+  };
 
   const menuFileRef = useRef<HTMLInputElement>(null);
   const configFileRef = useRef<HTMLInputElement>(null);
@@ -487,7 +556,18 @@ export function AdminPage({
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              {isSupabaseConfigured && (
+                <button
+                  type="button"
+                  disabled={savingLive || !authEmail}
+                  onClick={handleSaveLiveToSupabase}
+                  className="flex min-h-[44px] items-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-sm font-extrabold text-white shadow-sm hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-stone-300"
+                >
+                  <CloudUpload className="h-4 w-4" />
+                  <span>{savingLive ? 'Saving...' : 'Save Live'}</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleSavePreview}
@@ -582,6 +662,58 @@ export function AdminPage({
             <code>src/data/</code>, and redeploy your site so all customers see the updates.
           </span>
         </div>
+
+        {isSupabaseConfigured && !authEmail && (
+          <form
+            onSubmit={handleSupabaseSignIn}
+            className="flex flex-wrap items-end gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"
+          >
+            <div className="w-full text-xs font-bold text-emerald-950">
+              Sign in with your Supabase Admin account to click <strong>Save Live</strong> (updates
+              every customer&rsquo;s phone immediately):
+            </div>
+            <input
+              type="email"
+              required
+              value={adminEmail}
+              onChange={(e) => setAdminEmail(e.target.value)}
+              placeholder="Admin email"
+              className="min-h-[42px] flex-1 min-w-[180px] rounded-xl border border-emerald-300 bg-white px-3 text-sm text-stone-900"
+            />
+            <input
+              type="password"
+              required
+              value={adminPassword}
+              onChange={(e) => setAdminPassword(e.target.value)}
+              placeholder="Password"
+              className="min-h-[42px] flex-1 min-w-[160px] rounded-xl border border-emerald-300 bg-white px-3 text-sm text-stone-900"
+            />
+            <button
+              type="submit"
+              disabled={authBusy}
+              className="min-h-[42px] rounded-xl bg-emerald-700 px-4 text-sm font-extrabold text-white hover:bg-emerald-800 disabled:opacity-50"
+            >
+              {authBusy ? 'Signing in...' : 'Sign In'}
+            </button>
+          </form>
+        )}
+
+        {isSupabaseConfigured && authEmail && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-950">
+            <span>
+              Connected to Supabase as <strong>{authEmail}</strong> — click <strong>Save Live</strong>{' '}
+              in the top bar to publish instantly.
+            </span>
+            <button
+              type="button"
+              onClick={handleSupabaseSignOut}
+              className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-xs font-bold text-emerald-900 hover:bg-emerald-100"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Sign Out
+            </button>
+          </div>
+        )}
 
         {notice && (
           <div

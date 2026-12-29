@@ -36,6 +36,7 @@ import { SendOrderModal } from './components/SendOrderModal';
 import { TablePickerModal } from './components/TablePickerModal';
 import { QrPrintPage } from './components/QrPrintPage';
 import { AdminPage } from './components/AdminPage';
+import { fetchRemoteMenuState, isSupabaseConfigured } from './lib/supabase';
 import type { MenuData, RestaurantConfig } from './types/menu';
 
 type AppView = 'menu' | 'qr' | 'admin';
@@ -89,8 +90,30 @@ function MenuApp({
     return { config: checked.config, menu: checked.menu };
   });
 
-  const config = previewDraft?.config ?? bundledConfig;
-  const menu = previewDraft?.menu ?? bundledMenu;
+  const [remoteState, setRemoteState] = useState<{
+    config: RestaurantConfig | null;
+    menu: MenuData | null;
+  }>({ config: null, menu: null });
+
+  const config = previewDraft?.config ?? remoteState.config ?? bundledConfig;
+  const menu = previewDraft?.menu ?? remoteState.menu ?? bundledMenu;
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let cancelled = false;
+    fetchRemoteMenuState(bundledConfig, bundledMenu)
+      .then((res) => {
+        if (!cancelled && (res.config || res.menu)) {
+          setRemoteState(res);
+        }
+      })
+      .catch(() => {
+        // Keep bundled fallback quietly when offline or unreachable.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [bundledConfig, bundledMenu]);
 
   const [lang, setLang] = useState<Language>(() => loadLanguage(config.defaultLanguage));
   const [view, setView] = useState<AppView>(() => readHashView());
