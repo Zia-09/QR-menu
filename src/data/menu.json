@@ -1,0 +1,264 @@
+{
+  "_note": "SAMPLE MENU — Replace names, descriptions, prices, photos, and soldOut flags before launch. No code changes are needed.",
+  "categories": [
+    {
+      "id": "mains",
+      "name": {
+        "en": "Karahi & Mains",
+        "ur": "کڑاہی اور کھانے"
+      }
+    },
+    {
+      "id": "fast-food",
+      "name": {
+        "en": "Fast Food",
+        "ur": "فاسٹ فوڈ"
+      }
+    },
+    {
+      "id": "drinks",
+      "name": {
+        "en": "Tea & Drinks",
+        "ur": "چائے اور مشروبات"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "chicken-karahi",
+      "categoryId": "mains",
+      "name": {
+        "en": "Chicken Karahi (Sample)",
+        "ur": "چکن کڑاہی (نمونہ)"
+      },
+      "description": {
+        "en": "Fresh tomatoes, green chillies, ginger, and desi spices cooked in a wok.",
+        "ur": "تازہ ٹماٹر، ہری مرچ، ادرک اور دیسی مصالحوں کے ساتھ کڑاہی میں تیار۔"
+      },
+      "price": 1250,
+      "image": "/images/karahi.svg",
+      "popular": true,
+      "spicy": true,
+      "soldOut": false,
+      "sizes": [
+        {
+          "id": "half",
+          "name": { "en": "Half (500g)", "ur": "ہاف (500 گرام)" },
+          "price": 1250
+        },
+        {
+          "id": "full",
+          "name": { "en": "Full (1kg)", "ur": "فل (1 کلو)" },
+          "price": 2350
+        }
+      ],
+      "addOns": [
+        {
+          "id": "extra-ginger",
+          "name": { "en": "Extra Ginger", "ur": "اضافی ادرک" },
+          "price": 50
+        },
+        {
+          "id": "extra-chilli",
+          "name": { "en": "Extra Green Chilli", "ur": "اضافی ہری مرچ" },
+          "price": 40
+        },
+        {
+          "id": "butter-tadka",
+          "name": { "en": "Butter Topping", "ur": "مکھن ٹاپنگ" },
+          "price": 120
+        }
+      ]
+    },
+    {
+      "id": "daal-tadka",
+      "categoryId": "mains",
+      "name": {
+        "en": "Daal Tadka (Sample)",
+        "ur": "دال تڑکا (نمونہ)"
+      },
+      "description": {
+        "en": "Slow-cooked yellow lentils finished with garlic and cumin tempering.",
+        "ur": "ہلکی آنچ پر پکی ہوئی دال لہسن اور زیرے کے تڑکے کے ساتھ۔"
+      },
+      "price": 420,
+      "image": "/images/daal.svg",
+      "popular": false,
+      "spicy": false,
+      "soldOut": false,
+      "sizes": [],
+      "addOns": [
+        {
+          "id": "desi-ghee",
+          "name": { "en": "Desi Ghee Tadka", "ur": "دیسی گھی تڑکا" },
+          "price": 150
+        }
+      ]
+    },
+    {
+      "id": "tandoori-roti",
+      "categoryId": "mains",
+      "name": {
+        "en": "Tandoori Roti (Sample)",
+        "ur": "تندوری روٹی (نمونہ)"
+      },
+      "description": {
+        "en": "Warm whole-wheat flatbread baked fresh in the clay tandoor.",
+        "ur": "مٹی کے تندور میں تازہ پکی ہوئی گندم کی روٹی۔"
+      },
+      "price": 30,
+      "image": "/images/roti.svg",
+      "popular": false,
+      "spicy": false,
+      "soldOut": false,
+      "sizes": [],
+      "addOns": [
+        {
+          "id": "butter",
+          "name": { "en": "Brushed with Butter", "ur": "مکھن کے ساتھ" },
+          "price": 25
+        }
+      ]
+    },
+    {
+      "id": "zinger-burger",
+      "categoryId": "fast-food",
+      "name": {
+        "en": "Crispy Chicken Burger (Sample)",
+        "ur": "کرسپی چکن برگر (نمونہ)"
+      },
+      "description": {
+        "en": "Crunchy fried chicken fillet with lettuce and garlic mayo in a toasted bun.",
+        "ur": "کرسپی فرائی چکن، سلاد پتا اور گارلک مایو کے ساتھ نرم بن میں۔"
+      },
+      "price": 480,
+      "image": "/images/burger.svg",
+      "popular": true,
+      "spicy": true,
+      "soldOut": false,
+      "sizes": [],
+      "addOns": [
+        {
+          "id": "cheese",
+          "name": { "en": "Cheese Slice", "ur": "چیز سلائس" },
+          "price": 80
+        },
+        {
+          "id": "extra-mayo",
+          "name": { "en": "Extra Garlic Mayo", "ur": "اضافی گارلک مایو" },
+          "price": 50
+        }
+      ]
+    },
+    {
+      "id": "masala-fries",
+      "categoryId": "fast-food",
+      "name": {
+        "en": "Masala Fries (Sample)",
+        "ur": "مصالحہ فرائز (نمونہ)"
+      },
+      "description": {
+        "en": "Golden crispy potato fries tossed with tangy chaat masala.",
+        "ur": "خستہ سنہری آلو فرائز چٹپٹے چاٹ مصالحے کے ساتھ۔"
+      },
+      "price": 220,
+      "image": "/images/fries.svg",
+      "popular": false,
+      "spicy": true,
+      "soldOut": false,
+      "sizes": [
+        {
+          "id": "regular",
+          "name": { "en": "Regular", "ur": "ریگولر" },
+          "price": 220
+        },
+        {
+          "id": "large",
+          "name": { "en": "Large", "ur": "لارج" },
+          "price": 340
+        }
+      ],
+      "addOns": [
+        {
+          "id": "cheese-sauce",
+          "name": { "en": "Cheese Dip", "ur": "چیز ڈپ" },
+          "price": 90
+        }
+      ]
+    },
+    {
+      "id": "doodh-patti-tea",
+      "categoryId": "drinks",
+      "name": {
+        "en": "Doodh Patti Tea (Sample)",
+        "ur": "دودھ پتی چائے (نمونہ)"
+      },
+      "description": {
+        "en": "Strong, creamy Pakistani milk tea brewed slowly to perfection.",
+        "ur": "گاڑھی اور خوشبودار پاکستانی دودھ پتی چائے۔"
+      },
+      "price": 120,
+      "image": "/images/tea.svg",
+      "popular": true,
+      "spicy": false,
+      "soldOut": false,
+      "sizes": [],
+      "addOns": [
+        {
+          "id": "cardamom",
+          "name": { "en": "Extra Elaichi", "ur": "اضافی الائچی" },
+          "price": 20
+        }
+      ]
+    },
+    {
+      "id": "cold-drink",
+      "categoryId": "drinks",
+      "name": {
+        "en": "Cold Drink (Sample)",
+        "ur": "کولڈ ڈرنک (نمونہ)"
+      },
+      "description": {
+        "en": "Chilled soft drink. Mention your preferred flavor in the note.",
+        "ur": "ٹھنڈی سافٹ ڈرنک۔ اپنی پسند کا فلیور نوٹ میں لکھیں۔"
+      },
+      "price": 110,
+      "image": "/images/drink.svg",
+      "popular": false,
+      "spicy": false,
+      "soldOut": false,
+      "sizes": [
+        {
+          "id": "345ml",
+          "name": { "en": "345 ml", "ur": "345 ملی لیٹر" },
+          "price": 110
+        },
+        {
+          "id": "1-5l",
+          "name": { "en": "1.5 Litre", "ur": "1.5 لیٹر" },
+          "price": 280
+        }
+      ],
+      "addOns": []
+    },
+    {
+      "id": "mango-lassi",
+      "categoryId": "drinks",
+      "name": {
+        "en": "Mango Lassi (Sold Out Example)",
+        "ur": "مینگو لسی (ختم مثال)"
+      },
+      "description": {
+        "en": "Seasonal mango yogurt drink — shown greyed out as a sold-out example.",
+        "ur": "موسمی آم کی لسی — یہ ختم ہونے کی مثال کے طور پر شامل ہے۔"
+      },
+      "price": 250,
+      "image": "/images/lassi.svg",
+      "popular": false,
+      "spicy": false,
+      "soldOut": true,
+      "sizes": [],
+      "addOns": []
+    }
+  ]
+}

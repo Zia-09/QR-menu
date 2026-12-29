@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#F5F5F4"/>
+  <path d="M142 132h116l-16 178H158l-16-178z" fill="#D6D3D1"/>
+  <ellipse cx="200" cy="132" rx="58" ry="14" fill="#E7E5E4"/>
+  <text x="200" y="232" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="700" fill="#57534E">SOLD OUT</text>
+  <text x="200" y="370" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#57534E">Sample Sold-Out Example</text>
+</svg>

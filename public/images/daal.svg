@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#FEF9C3"/>
+  <circle cx="200" cy="210" r="120" fill="#78350F"/>
+  <circle cx="200" cy="210" r="102" fill="#F59E0B"/>
+  <circle cx="200" cy="210" r="82" fill="#FBBF24"/>
+  <circle cx="176" cy="196" r="18" fill="#B45309" opacity="0.5"/>
+  <circle cx="226" cy="218" r="14" fill="#92400E" opacity="0.45"/>
+  <rect x="182" y="182" width="34" height="9" rx="4.5" fill="#DC2626" transform="rotate(-18 199 186)"/>
+  <circle cx="170" cy="228" r="7" fill="#15803D"/>
+  <circle cx="225" cy="186" r="6" fill="#16A34A"/>
+  <text x="200" y="370" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#92400E">Sample Photo • Replace with .webp</text>
+</svg>

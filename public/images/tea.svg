@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#F5EBE0"/>
+  <path d="M276 178h24c22 0 36 16 36 36s-14 36-36 36h-24" fill="none" stroke="#FFFDF9" stroke-width="20"/>
+  <path d="M122 158h156v92c0 42-34 76-78 76s-78-34-78-76v-92z" fill="#FFFDF9"/>
+  <ellipse cx="200" cy="158" rx="78" ry="18" fill="#B45309"/>
+  <path d="M170 124c0-18 14-26 14-42M206 118c0-18 14-26 14-42M242 126c0-18 14-26 14-42" fill="none" stroke="#D6B99D" stroke-width="10" stroke-linecap="round"/>
+  <text x="200" y="370" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#78350F">Sample Photo • Replace with .webp</text>
+</svg>

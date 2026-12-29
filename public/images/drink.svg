@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#EFF6FF"/>
+  <rect x="196" y="76" width="12" height="84" rx="6" fill="#EF4444" transform="rotate(14 202 118)"/>
+  <path d="M138 142h124l-18 168H156l-18-168z" fill="#38BDF8"/>
+  <rect x="166" y="168" width="28" height="28" rx="6" fill="#E0F2FE"/>
+  <rect x="204" y="182" width="26" height="26" rx="6" fill="#E0F2FE"/>
+  <rect x="178" y="218" width="28" height="28" rx="6" fill="#BAE6FD"/>
+  <rect x="130" y="130" width="140" height="18" rx="9" fill="#CBD5E1"/>
+  <text x="200" y="370" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="600" fill="#0369A1">Sample Photo • Replace with .webp</text>
+</svg>

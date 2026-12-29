@@ -1,0 +1,33 @@
+{
+  "restaurantName": {
+    "en": "My Restaurant",
+    "ur": "میرا ریسٹورنٹ"
+  },
+  "tagline": {
+    "en": "Fresh & Hot • Order on WhatsApp",
+    "ur": "تازہ اور گرم • واٹس ایپ پر آرڈر کریں"
+  },
+  "logo": "/images/logo.svg",
+  "whatsappNumber": "923469794657",
+  "currency": "Rs",
+  "tables": [1, 2, 3, 4, 5, 6, 7, 8],
+  "openingHours": {
+    "en": "Daily 12:00 PM – 12:00 AM",
+    "ur": "روزانہ دوپہر 12:00 تا رات 12:00"
+  },
+  "isOpen": true,
+  "closedMessage": {
+    "en": "We are currently closed. You can browse the menu now and order during our opening hours.",
+    "ur": "اس وقت ریسٹورنٹ بند ہے۔ آپ مینو دیکھ سکتے ہیں اور اوقات کار میں آرڈر کر سکتے ہیں۔"
+  },
+  "serviceChargePercent": 0,
+  "themeColor": "#C2410C",
+  "defaultLanguage": "en",
+  "liveUrl": "https://qr-menu-app-9hk.pages.dev",
+  "isSampleMenu": true,
+  "limits": {
+    "maxItemQuantity": 20,
+    "maxCartItems": 50,
+    "maxNoteLength": 160
+  }
+}
